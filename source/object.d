@@ -477,7 +477,7 @@ else static if(__VERSION__ < 2105)
     }
 }
 
-alias AliasSeq(T...) = T;
+private alias AliasSeq(T...) = T;
 static foreach (type; AliasSeq!(bool, byte, char, dchar, double, float, int, long, short, ubyte, uint, ulong, ushort, void, wchar)) {
     mixin(q{
 		class TypeInfo_}
