@@ -202,7 +202,7 @@ version (GNU) {
 
         return res;
     }
-    
+
 
     bool cas(T, V1, V2)(T* here, const V1 ifThis, V2 writeThis) pure nothrow @nogc @safe
             if (!is(T == class) && !is(T U : U*) && __traits(compiles, {
@@ -221,7 +221,7 @@ version (GNU) {
         return casImpl(here, ifThis, writeThis);
     }
 
-    private bool casImpl(T, V1, V2)(T* here, V1 ifThis, V2 writeThis) pure nothrow @nogc @trusted 
+    private bool casImpl(T, V1, V2)(T* here, V1 ifThis, V2 writeThis) pure nothrow @nogc @trusted
         if(!is(T == shared)) {
         static assert(GNU_Have_Atomics, "cas() not supported on this architecture");
         bool res = void;

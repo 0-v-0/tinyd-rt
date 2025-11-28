@@ -54,7 +54,6 @@ enum MemoryOrder : uint {
 }
 
 version(tinyrt_HasAtomics) {
-    
     /**
     * Loads 'val' from memory and returns it.  The memory barrier specified
     * by 'ms' is applied to the operation, which is fully sequenced by
@@ -189,7 +188,7 @@ version(tinyrt_HasAtomics) {
 
         return cast(shared)core.internal.atomic.atomicExchange!ms(cast(T*)here, cast(V)exchangeWith);
     }
-    
+
     /**
     * Performs either compare-and-set or compare-and-swap (or exchange).
     *

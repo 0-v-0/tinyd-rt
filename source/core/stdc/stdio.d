@@ -292,4 +292,3 @@ int _vsnprintf(scope char* s, size_t n, scope const char* format, va_list arg);
 ///
 pragma(printf)
 int  vsnprintf(scope char* s, size_t n, scope const char* format, va_list arg);
-  

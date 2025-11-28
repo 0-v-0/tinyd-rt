@@ -14,7 +14,11 @@ int   memcmp(scope const void* s1, scope const void* s2, size_t n) pure;
 
 ///
 void* memcpy(return scope void* s1, scope const void* s2, size_t n) pure;
-
+version (Windows)
+{
+    ///
+    int memicmp(scope const char* s1, scope const char* s2, size_t n) pure;
+}
 ///
 void* memmove(return scope void* s1, scope const void* s2, size_t n) pure;
 

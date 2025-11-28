@@ -19,7 +19,7 @@ byte[] _d_arrayappendcTX(const TypeInfo ti, ref byte[] px, size_t n) @trusted no
 	if (px.ptr is null)
 		ptr = cast(ubyte*) mem.malloc(newSize);
 	else {
-		// FIXME: anti-stomping by checking length == used   
+		// FIXME: anti-stomping by checking length == used
 		hasReallocated = true;
 		ptr = mem.realloc(cast(ubyte[]) px, newSize).ptr;
 	}
@@ -136,7 +136,7 @@ void reserve(T)(ref T[] arr, size_t length) @trusted {
 
 T[] _d_newarrayU(T)(size_t length, bool isShared = false) pure @trusted {
 	alias PureM = ubyte[]function(size_t sz, string file = __FILE__, size_t line = __LINE__) pure @trusted nothrow;
-	PureM pureMalloc = cast(PureM)&malloc;
+	PureM pureMalloc = cast(PureM)&mem.malloc;
 	return (cast(T*) pureMalloc(length * T.sizeof).ptr)[0 .. length];
 }
 

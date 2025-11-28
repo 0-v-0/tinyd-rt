@@ -240,13 +240,13 @@ version (WebAssembly) {
     }
 
     ubyte[] malloc(size_t sz, string file = __FILE__, size_t line = __LINE__) @nogc @trusted nothrow {
-        
+
         import c = core.stdc.stdlib : malloc;
         return (cast(ubyte*)c.malloc(sz))[0 .. sz];
     }
 
     ubyte[] realloc(ubyte* ptr, size_t newSize, string file = __FILE__, size_t line = __LINE__) @nogc @trusted nothrow {
-        
+
         import c = core.stdc.stdlib : realloc;
         return (cast(ubyte*)c.realloc(ptr, newSize))[0 .. newSize];
     }
@@ -268,7 +268,7 @@ version (WebAssembly) {
     }
 
     ubyte[] calloc(size_t count, size_t size, string file = __FILE__, size_t line = __LINE__) @nogc @trusted nothrow {
-        
+
         import c = core.stdc.stdlib : calloc;
         return (cast(ubyte*) c.calloc(count, size))[0 .. count * size];
     }

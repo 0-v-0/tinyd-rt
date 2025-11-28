@@ -4,6 +4,8 @@ authors "Luna"
 copyright "Copyright © 2024, Luna"
 license "BSD 2-clause"
 
+lflags "-lucrtbase" platform="windows"
+
 // GCC Linker Flags
 lflags "-nostdlib" platform="gdc"
 dflags "-nophoboslib" "-ffunction-sections" "-fdata-sections" "-flto" platform="gdc"
